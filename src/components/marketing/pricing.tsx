@@ -53,7 +53,7 @@ export function Pricing() {
                 href={`/registro?plan=${plan.code}`}
                 variant={dark ? "primary" : "secondary"}
                 size="lg"
-                className={dark ? "bg-white text-[#063431] hover:bg-white/90" : undefined}
+                className={dark ? "bg-white text-[var(--ink)] hover:bg-white/90" : undefined}
               >
                 Probar gratis
               </ButtonLink>

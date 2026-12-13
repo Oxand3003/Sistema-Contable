@@ -200,7 +200,7 @@ export default function Home() {
               <p className="mt-3 max-w-lg text-lg text-white/75">Cuéntanos cuántos clientes tienes y te pasamos un precio por volumen.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/cotizacion" size="lg" className="bg-white text-[#063431] hover:bg-white/90">Pedir cotización</ButtonLink>
+              <ButtonLink href="/cotizacion" size="lg" className="bg-white text-[var(--ink)] hover:bg-white/90">Pedir cotización</ButtonLink>
               <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex h-13 items-center gap-2 rounded-lg border border-white/25 px-6 text-[16px] font-medium text-white transition-colors hover:bg-white/10">
                 <MessageCircle className="size-5" /> WhatsApp
               </a>
@@ -403,7 +403,7 @@ function HeroPreview() {
           <div><p className="text-muted">Utilidad</p><p className="tabular mt-1 font-semibold text-num-positive">S/ 21,880.00</p></div>
         </div>
       </div>
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-white/25 bg-[#062f34]/85 px-4 py-3.5 text-white sm:px-5 dark:bg-[#0a2d32]/90">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-white/25 bg-[var(--ink)]/85 px-4 py-3.5 text-white sm:px-5 dark:bg-[var(--ink)]/90">
         <div className="flex items-center gap-3">
           <span className="grid size-8 place-items-center rounded-full bg-[#98f5d5]/15 text-[#98f5d5]"><Check className="size-5" /></span>
           <div>

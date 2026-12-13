@@ -69,10 +69,10 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
       {companies.length > 0 && (
         <div className="px-3 pb-5">
           <label className="relative flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/8 px-3 py-3 text-[13px] shadow-[inset_0_1px_0_#ffffff12] transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-white/13">
-            <Building2 aria-hidden className="size-[19px] shrink-0 text-[#9fe5d7]" />
+            <Building2 aria-hidden className="size-[19px] shrink-0 text-[#ededf0]" />
             <span aria-hidden className="min-w-0 grow">
               <span className="line-clamp-2 leading-snug font-medium text-white">{company?.businessName ?? "Todas las empresas"}</span>
-              {company && <span className="tabular mt-1 block text-xs text-[#b1cace]">RUC {company.ruc}</span>}
+              {company && <span className="tabular mt-1 block text-xs text-[#c3c3c9]">RUC {company.ruc}</span>}
             </span>
             <span className="sr-only">Empresa</span>
             <select
@@ -83,7 +83,7 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
               <option value="">Todas las empresas</option>
               {companies.map((c) => <option key={c.id} value={c.id}>{c.businessName}</option>)}
             </select>
-            <ChevronsUpDown className="pointer-events-none size-4 shrink-0 text-[#c0dada]" />
+            <ChevronsUpDown className="pointer-events-none size-4 shrink-0 text-[#d6d6db]" />
           </label>
         </div>
       )}
@@ -120,7 +120,7 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
 function NavGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-[0.105em] text-[#97b9be] uppercase">{title}</p>
+      <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-[0.105em] text-[#adadb5] uppercase">{title}</p>
       <div className="space-y-0.5">{children}</div>
     </div>
   );
@@ -134,7 +134,7 @@ function NavItem({ href, label, icon: Icon, active, onClick }: { href: string; l
       aria-current={active ? "page" : undefined}
       className={cn(
         "flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm transition-colors [@media(max-height:860px)_and_(min-width:1024px)]:py-1.5",
-        active ? "nav-current font-semibold text-white" : "text-[#d2e3e6] hover:bg-white/10 hover:text-white",
+        active ? "nav-current font-semibold text-white" : "text-[#dfdfe4] hover:bg-white/10 hover:text-white",
       )}
     >
       <Icon className="size-[18px] shrink-0" />

@@ -49,7 +49,7 @@ export function ReceiptPreview({ number, type, date, party, identity, amounts, t
           ) : (
             <div className="rounded-2xl bg-primary/8 p-4 sm:p-6">
               <div className="tabular rounded-md bg-stone-50 px-4 py-6 text-sm text-slate-800 shadow-lg sm:px-6">
-                <Receipt className="mx-auto mb-3 size-7 text-teal-700" />
+                <Receipt className="mx-auto mb-3 size-7 text-[var(--ink)]" />
                 <p className="text-center text-base font-semibold wrap-anywhere">{party}</p>
                 {identity && <p className="mt-0.5 text-center text-slate-600">{identity}</p>}
                 <div className="my-4 flex flex-wrap justify-between gap-1 border-y border-dashed border-slate-300 py-3 text-xs">

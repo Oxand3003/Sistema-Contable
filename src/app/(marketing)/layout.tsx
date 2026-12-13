@@ -50,7 +50,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         target="_blank"
         rel="noopener"
         aria-label="Escríbenos por WhatsApp"
-        className="fixed right-3 bottom-3 z-40 grid size-11 place-items-center rounded-full border border-white/35 bg-[#087862] text-white shadow-[inset_0_1px_1px_#ffffff55,0_4px_16px_#00393538] transition hover:scale-105 sm:right-6 sm:bottom-6 sm:size-13"
+        className="fixed right-3 bottom-3 z-40 grid size-11 place-items-center rounded-full border border-white/35 bg-[var(--ink)] text-white shadow-[inset_0_1px_1px_#ffffff55,0_4px_16px_#00393538] transition hover:scale-105 sm:right-6 sm:bottom-6 sm:size-13"
       >
         <MessageCircle className="size-6" />
       </a>
