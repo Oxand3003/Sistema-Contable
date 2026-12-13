@@ -27,7 +27,7 @@ export function AddMemberForm({ disabledReason }: { disabledReason?: string }) {
       </Field>
       {state?.error && <div className="sm:col-span-2"><Alert>{state.error}</Alert></div>}
       {state?.message && <div className="sm:col-span-2"><Alert tone="success">{state.message}</Alert></div>}
-      <div className="sm:col-span-2"><SubmitButton>Agregar al equipo</SubmitButton></div>
+      <div className="sm:col-span-2 sm:justify-self-end"><SubmitButton>Agregar al equipo</SubmitButton></div>
     </form>
   );
 }

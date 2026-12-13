@@ -8,8 +8,8 @@ export default async function SignUpPage({ searchParams }: { searchParams: Promi
   const { plan } = await searchParams;
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Crea tu cuenta</h1>
-      <p className="mt-1 mb-8 text-sm text-muted">{TRIAL_DAYS} días gratis. No pedimos tarjeta.</p>
+      <h1 className="text-3xl font-semibold tracking-[-0.04em]">Crea tu cuenta</h1>
+      <p className="mt-2 mb-7 text-sm text-muted">{TRIAL_DAYS} días gratis. No pedimos tarjeta.</p>
       <SignUpForm plan={plan} />
     </>
   );

@@ -59,30 +59,36 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
   const isActive = (href: string, exact?: boolean) => (exact ? pathname === href : pathname === href || pathname.startsWith(href + "/"));
 
   const nav = (
-    <div className="flex h-full flex-col">
-      <div className="flex h-[72px] items-center justify-between px-5">
+    <div className="relative isolate flex h-full flex-col">
+      {!company && <div aria-hidden className="andes sidebar-scenery pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[min(46%,calc(100%-330px))]" />}
+      <div className="flex h-[68px] shrink-0 items-center justify-between px-5">
         <Link href="/panel" onClick={() => setOpen(false)}><Logo /></Link>
-        <button className="lg:hidden" onClick={() => setOpen(false)} aria-label="Cerrar menú"><X className="size-5" /></button>
+        <button className="grid size-10 place-items-center lg:hidden" onClick={() => setOpen(false)} aria-label="Cerrar menú"><X className="size-5" /></button>
       </div>
 
       {companies.length > 0 && (
-        <div className="px-3 pb-3">
-          <label className="relative block">
+        <div className="px-3 pb-5">
+          <label className="relative flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/8 px-3 py-3 text-[13px] shadow-[inset_0_1px_0_#ffffff12] transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-white/13">
+            <Building2 aria-hidden className="size-[19px] shrink-0 text-[#9fe5d7]" />
+            <span aria-hidden className="min-w-0 grow">
+              <span className="line-clamp-2 leading-snug font-medium text-white">{company?.businessName ?? "Todas las empresas"}</span>
+              {company && <span className="tabular mt-1 block text-xs text-[#b1cace]">RUC {company.ruc}</span>}
+            </span>
             <span className="sr-only">Empresa</span>
             <select
               value={companyId ?? ""}
               onChange={(e) => { setOpen(false); router.push(e.target.value ? `/panel/e/${e.target.value}` : "/panel"); }}
-              className="h-12 w-full cursor-pointer appearance-none truncate rounded-xl border border-border bg-surface py-1 pr-9 pl-3.5 text-[15px] font-medium shadow-sm outline-none focus:ring-2 focus:ring-ring"
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
             >
               <option value="">Todas las empresas</option>
               {companies.map((c) => <option key={c.id} value={c.id}>{c.businessName}</option>)}
             </select>
-            <ChevronsUpDown className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted" />
+            <ChevronsUpDown className="pointer-events-none size-4 shrink-0 text-[#c0dada]" />
           </label>
         </div>
       )}
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-6">
+      <nav className="flex-1 space-y-5 overflow-y-auto [@media(max-height:860px)]:space-y-3 px-3 pb-5 [scrollbar-width:thin]">
         {companyNav.map((g) => (
           <NavGroup key={g.section} title={g.section}>
             {g.items.map((i) => <NavItem key={i.href} {...i} active={isActive(i.href, "exact" in i && i.exact)} onClick={() => setOpen(false)} />)}
@@ -97,14 +103,14 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
 
   return (
     <>
-      <button className="fixed top-4 left-3 z-40 grid size-10 place-items-center rounded-lg border border-border bg-surface lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menú">
+      <button className="glass fixed top-3 left-3 z-40 grid size-10 place-items-center rounded-xl border border-border lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menú">
         <Menu className="size-5" />
       </button>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] border-r border-border bg-surface lg:block">{nav}</aside>
+      <aside className="sidebar fixed inset-y-0 left-0 z-30 hidden w-[258px] border-r border-white/10 lg:block">{nav}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-surface shadow-xl">{nav}</aside>
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-xs" onClick={() => setOpen(false)} />
+          <aside className="sidebar absolute inset-y-0 left-0 w-72 max-w-[92vw] shadow-xl">{nav}</aside>
         </div>
       )}
     </>
@@ -114,7 +120,7 @@ export function Sidebar({ companies, canManage }: { companies: CompanyLite[]; ca
 function NavGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-muted/80 uppercase">{title}</p>
+      <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-[0.105em] text-[#97b9be] uppercase">{title}</p>
       <div className="space-y-0.5">{children}</div>
     </div>
   );
@@ -125,12 +131,13 @@ function NavItem({ href, label, icon: Icon, active, onClick }: { href: string; l
     <Link
       href={href}
       onClick={onClick}
+      aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] transition",
-        active ? "bg-primary-soft font-semibold text-primary-soft-foreground shadow-[inset_3px_0_0_var(--primary)]" : "text-muted hover:bg-surface-2 hover:text-foreground",
+        "flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm transition-colors [@media(max-height:860px)_and_(min-width:1024px)]:py-1.5",
+        active ? "nav-current font-semibold text-white" : "text-[#d2e3e6] hover:bg-white/10 hover:text-white",
       )}
     >
-      <Icon className="size-5 shrink-0" />
+      <Icon className="size-[18px] shrink-0" />
       {label}
     </Link>
   );

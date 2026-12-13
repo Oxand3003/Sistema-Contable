@@ -1,5 +1,6 @@
 import { companyPage } from "@/core/tenancy/page";
-import { Card, PageHeader } from "@/components/ui/card";
+import { ChartNoAxesColumn } from "lucide-react";
+import { Card, CardHeader, PageHeader } from "@/components/ui/card";
 import { ReportToolbar } from "@/components/accounting/report-toolbar";
 import { StatementSection, TotalRow } from "@/components/accounting/statement";
 import { periodLabel } from "@/core/lib/period";
@@ -13,22 +14,37 @@ export default async function IncomeStatementPage(props: { params: Promise<{ com
   const { from, to } = scopeRange(period, scope);
   const r = incomeStatement(await movements(company, from, to));
   const s = r.sections;
+  // Escala común de las barras, sin alterar los importes del informe.
+  const scale = Math.max(1, ...Object.values(s).map((line) => Math.abs(line.amount)));
   return (
     <>
       <PageHeader
         title="Estado de resultados"
-        description={scope === "year" ? `Acumulado de enero a ${periodLabel(period)}` : periodLabel(period)}
+        description={`${company.businessName} · ${scope === "year" ? `Acumulado de enero a ${periodLabel(period)}` : periodLabel(period)}`}
         actions={<ReportToolbar period={period} scope={scope} exportHref={`${base}/exportar/resultados?p=${period}&alcance=${scope === "year" ? "anio" : "mes"}`} />}
       />
-      <Card className="max-w-3xl overflow-hidden">
-        <div className="py-2"><StatementSection line={s.sales} /><StatementSection line={s.cost} negative /></div>
+      <Card className="income-report overflow-hidden">
+        <CardHeader
+          icon={<ChartNoAxesColumn />}
+          title="Ingresos y gastos"
+          description="Importes en soles. Despliega cada rubro para revisar sus cuentas."
+          action={
+            <label className="flex cursor-pointer items-center gap-2 text-[13px] font-medium text-muted print:hidden">
+              <input type="checkbox" className="size-4 accent-primary" /> Mostrar todos los rubros
+            </label>
+          }
+        />
+        <StatementSection line={s.sales} scale={scale} />
+        <StatementSection line={s.cost} scale={scale} negative />
         <TotalRow label="Utilidad bruta" amount={r.grossProfit} />
-        <div className="py-2">
-          <StatementSection line={s.personnel} negative /><StatementSection line={s.services} negative />
-          <StatementSection line={s.taxes} negative /><StatementSection line={s.other} negative /><StatementSection line={s.depreciation} negative />
-        </div>
+        <StatementSection line={s.personnel} scale={scale} negative />
+        <StatementSection line={s.services} scale={scale} negative />
+        <StatementSection line={s.taxes} scale={scale} negative />
+        <StatementSection line={s.other} scale={scale} negative />
+        <StatementSection line={s.depreciation} scale={scale} negative />
         <TotalRow label="Utilidad operativa" amount={r.operatingProfit} />
-        <div className="py-2"><StatementSection line={s.otherIncome} /><StatementSection line={s.financial} negative /></div>
+        <StatementSection line={s.otherIncome} scale={scale} />
+        <StatementSection line={s.financial} scale={scale} negative />
         <TotalRow label="Resultado antes de impuestos" amount={r.netProfit} strong tone="auto" />
       </Card>
     </>

@@ -27,67 +27,64 @@ const STEPS = [
 export default function Home() {
   return (
     <>
-      <section className="navy-band relative isolate overflow-hidden">
-        <div className="grid-lines pointer-events-none absolute inset-0 -z-10" />
-        <div className="aurora-blob -top-40 right-[10%] -z-10 size-[30rem] bg-[oklch(0.5_0.1_248)] opacity-30" />
-        <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-20 pb-28 lg:grid-cols-[1.05fr_1fr] lg:pt-24 lg:pb-32">
-          <div>
-            <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/85">
-              <span className="animate-pulse-dot size-2 rounded-full bg-[oklch(0.78_0.12_155)]" />
+      <section className="hero relative isolate -mt-18 overflow-hidden sm:-mt-21">
+        <div aria-hidden className="andes absolute inset-0 -z-20" />
+        <div className="mx-auto grid max-w-[1220px] items-center gap-12 px-5 pt-32 pb-20 sm:px-8 sm:pt-40 sm:pb-28 lg:grid-cols-[1.03fr_1fr] lg:gap-[9%] lg:pt-42 lg:pb-36">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2.5 text-[13px] leading-snug font-medium text-balance text-primary-soft-foreground sm:text-sm">
+              <span aria-hidden className="h-3.5 w-[21px] shrink-0 rounded-[3px] border-x-7 border-[#d9474e] bg-white shadow-xs" />
               Contabilidad en línea para empresas y estudios del Perú
             </p>
-            <h1 className="animate-rise mt-7 text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08] [animation-delay:80ms]">
+            <h1 className="mt-5 text-[clamp(2.4rem,11vw,2.75rem)] sm:text-[clamp(3rem,5.1vw,4.3rem)] leading-[1.02] font-semibold tracking-[-0.06em] text-balance">
               Registras el comprobante.{" "}
-              <span className="text-[oklch(0.82_0.09_80)]">El asiento y los libros salen solos.</span>
+              <span className="mt-1 block font-serif text-[1.02em] font-normal tracking-[-0.045em] text-primary italic">El asiento y los libros salen solos.</span>
             </h1>
-            <p className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/75 text-pretty [animation-delay:160ms]">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-pretty text-foreground/85 sm:text-[17px]">
               Lleva compras, ventas, Libro Diario, Mayor, estados financieros e IGV del mes en un solo lugar.
               Si eres contador, maneja a todos tus clientes desde la misma cuenta.
             </p>
-            <div className="animate-rise mt-9 flex flex-wrap gap-3 [animation-delay:240ms]">
-              <ButtonLink href="/registro" size="lg" className="bg-white text-[oklch(0.25_0.06_260)] shadow-lg hover:bg-white/90">
-                Probar {TRIAL_DAYS} días gratis <ArrowRight className="size-5" />
+            <div className="mt-8 flex flex-wrap gap-3 max-[390px]:[&>a]:w-full">
+              <ButtonLink href="/registro" size="lg" className="rounded-xl max-sm:px-4">
+                Probar {TRIAL_DAYS} días gratis <ArrowRight className="size-[18px]" />
               </ButtonLink>
-              <ButtonLink href="/#planes" size="lg" variant="secondary" className="border-white/25 bg-white/5 text-white hover:bg-white/10">
+              <ButtonLink href="/#planes" size="lg" variant="secondary" className="rounded-xl max-sm:px-4">
                 Ver precios
               </ButtonLink>
             </div>
-            <ul className="animate-rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70 [animation-delay:320ms]">
+            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13px] font-medium text-foreground/85">
               {["Sin tarjeta para la prueba", "Nada que instalar", "Soporte por WhatsApp"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Check className="size-4 text-[oklch(0.8_0.12_155)]" />{t}</li>
+                <li key={t} className="flex items-center gap-1.5"><Check className="size-4 text-primary" />{t}</li>
               ))}
             </ul>
           </div>
-          <div className="animate-rise relative text-foreground [animation-delay:200ms]"><HeroPreview /></div>
+          <HeroPreview />
         </div>
       </section>
 
-      <section className="relative z-10 mx-auto -mt-14 max-w-6xl px-5">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-card sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-10 mx-auto -mt-9 max-w-[1220px] px-4 sm:-mt-14 sm:px-6">
+        <div className="grid gap-y-5 rounded-2xl border border-border bg-surface px-5 py-6 shadow-card sm:grid-cols-2 sm:px-0 lg:grid-cols-4 lg:divide-x lg:divide-border">
           {FACTS.map((f) => (
-            <div key={f.title} className="flex gap-4 bg-surface p-6">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-soft-foreground">
-                <f.icon className="size-5" />
-              </span>
+            <div key={f.title} className="flex gap-3 sm:px-5">
+              <f.icon className="mt-0.5 size-[21px] shrink-0 text-primary" />
               <div>
-                <p className="font-semibold">{f.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{f.text}</p>
+                <p className="text-[15px] font-semibold tracking-tight">{f.title}</p>
+                <p className="mt-1 text-sm leading-snug text-muted">{f.text}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="como-funciona" className="scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-5 py-24">
+      <section id="como-funciona" className="scroll-mt-2">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionTitle kicker="Cómo funciona" title="Del comprobante al balance en tres pasos" />
-          <div className="relative mt-16 grid gap-8 md:grid-cols-3">
+          <div className="relative mt-12 grid gap-6 lg:grid-cols-3">
             <svg className="pointer-events-none absolute top-24 left-[16%] hidden h-2 w-[68%] md:block" preserveAspectRatio="none" viewBox="0 0 100 2" aria-hidden>
               <line x1="0" x2="100" y1="1" y2="1" className="animate-dash stroke-primary/40" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             </svg>
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 120} className="relative">
-                <div className="rounded-2xl border border-border bg-surface p-6 shadow-card transition-transform duration-300 hover:-translate-y-1">
+                <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
                   <div className="rounded-xl bg-surface-2 p-4"><s.art className="mx-auto h-40 w-full" /></div>
                   <div className="mt-6 flex items-center gap-3">
                     <span className="grid size-8 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{s.n}</span>
@@ -101,8 +98,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="funciones" className="scroll-mt-20 border-y border-border bg-surface-2/60">
-        <div className="mx-auto max-w-6xl space-y-24 px-5 py-24">
+      <section id="funciones" className="scroll-mt-2 border-y border-border bg-surface-2/60">
+        <div className="mx-auto max-w-6xl space-y-24 px-5 py-16 sm:py-24">
           <SectionTitle kicker="Qué incluye" title="Lo que ya puedes usar hoy">
             SIRE, PLE, validación de comprobantes con SUNAT, planillas y la app móvil llegan en las siguientes versiones.
           </SectionTitle>
@@ -140,8 +137,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="planes" className="scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-5 py-24">
+      <section id="planes" className="scroll-mt-2">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionTitle kicker="Precios" title="Un plan para cada tamaño" center>
             Pago mensual en soles, con IGV incluido. Los primeros {TRIAL_DAYS} días son gratis.
           </SectionTitle>
@@ -154,7 +151,7 @@ export default function Home() {
       </section>
 
       <section className="border-y border-border bg-surface-2/60">
-        <div className="mx-auto max-w-6xl px-5 py-24">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionTitle kicker="Antes de empezar" title="Cómo trabajamos" center />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -175,8 +172,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="preguntas" className="scroll-mt-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.8fr_1.2fr]">
+      <section id="preguntas" className="scroll-mt-2">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionTitle kicker="Preguntas frecuentes" title="Lo que más nos preguntan">
             ¿Tienes otra duda? <a href={whatsappLink()} target="_blank" rel="noopener" className="font-medium text-primary underline-offset-4 hover:underline">Escríbenos por WhatsApp</a>.
           </SectionTitle>
@@ -203,7 +200,7 @@ export default function Home() {
               <p className="mt-3 max-w-lg text-lg text-white/75">Cuéntanos cuántos clientes tienes y te pasamos un precio por volumen.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/cotizacion" size="lg" className="bg-white text-[oklch(0.25_0.06_260)] hover:bg-white/90">Pedir cotización</ButtonLink>
+              <ButtonLink href="/cotizacion" size="lg" className="bg-white text-[#063431] hover:bg-white/90">Pedir cotización</ButtonLink>
               <a href={whatsappLink()} target="_blank" rel="noopener" className="inline-flex h-13 items-center gap-2 rounded-lg border border-white/25 px-6 text-[16px] font-medium text-white transition-colors hover:bg-white/10">
                 <MessageCircle className="size-5" /> WhatsApp
               </a>
@@ -227,7 +224,7 @@ const FAQ: [string, string][] = [
 function SectionTitle({ kicker, title, children, center }: { kicker: string; title: string; children?: React.ReactNode; center?: boolean }) {
   return (
     <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-sm font-semibold tracking-wide text-accent-soft-foreground uppercase">{kicker}</p>
+      <p className="text-[13px] font-semibold tracking-[0.1em] text-primary uppercase">{kicker}</p>
       <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {children && <p className="mt-4 text-lg leading-relaxed text-muted">{children}</p>}
     </Reveal>
@@ -260,7 +257,7 @@ function Feature({ icon: Icon, title, text, items, visual, reverse }: {
 function MockFrame({ title, children, badge }: { title: string; children: React.ReactNode; badge?: string }) {
   return (
     <div className="relative">
-      <div className="absolute -inset-3 -z-10 rounded-[1.6rem] bg-gradient-to-br from-primary/15 via-transparent to-accent/20" />
+      <div className="absolute -inset-3 -z-10 rounded-[1.6rem] bg-linear-to-br from-primary/10 via-transparent to-accent/15" />
       <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
         <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
           <div className="flex items-center gap-2">
@@ -285,15 +282,15 @@ function SalesMock() {
   return (
     <MockFrame title="Registro de Ventas · Diciembre" badge="Datos de ejemplo">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[420px] text-sm">
-          <thead className="text-xs text-muted uppercase">
+        <table className="w-full text-sm max-sm:block">
+          <thead className="text-xs text-muted uppercase max-sm:sr-only">
             <tr><th className="pb-3 text-left font-medium">Comprobante</th><th className="pb-3 text-left font-medium">Cliente</th><th className="pb-3 text-right font-medium">Base</th><th className="pb-3 text-right font-medium">IGV</th><th className="pb-3 text-right font-medium">Total</th></tr>
           </thead>
-          <tbody className="tabular divide-y divide-border">
+          <tbody className="tabular divide-y divide-border max-sm:block">
             {rows.map((r) => (
-              <tr key={r[0]}>
-                <td className="py-3 font-medium">{r[0]}</td><td className="py-3 text-muted">{r[1]}</td>
-                <td className="py-3 text-right">{r[2]}</td><td className="py-3 text-right text-accent-soft-foreground">{r[3]}</td><td className="py-3 text-right font-semibold">{r[4]}</td>
+              <tr key={r[0]} className="max-sm:grid max-sm:grid-cols-3 max-sm:gap-y-1.5 max-sm:py-3 max-sm:text-[13px] max-sm:[&>td]:py-0">
+                <td className="py-3 font-medium">{r[0]}</td><td className="py-3 text-muted max-sm:col-span-2 max-sm:text-right">{r[1]}</td>
+                <td className="py-3 text-right max-sm:text-left"><span className="block text-xs font-normal text-muted sm:hidden">Base</span>{r[2]}</td><td className="py-3 text-right text-accent-soft-foreground max-sm:text-center"><span className="block text-xs font-normal text-muted sm:hidden">IGV</span>{r[3]}</td><td className="py-3 text-right font-semibold"><span className="block text-xs font-normal text-muted sm:hidden">Total</span>{r[4]}</td>
               </tr>
             ))}
           </tbody>
@@ -377,48 +374,50 @@ function FirmMock() {
 function HeroPreview() {
   const bars = [42, 58, 51, 66, 74, 88];
   return (
-    <div className="relative">
-      <div className="rounded-2xl border border-white/10 bg-surface p-6 shadow-2xl">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <p className="text-sm text-muted">Ventas, julio a diciembre</p>
-            <p className="tabular mt-1 text-2xl font-semibold tracking-tight whitespace-nowrap sm:text-3xl">S/ 248,930.00</p>
-          </div>
-          <span className="rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">+18% vs. semestre anterior</span>
+    <div className="hero-preview mx-auto w-full max-w-[530px] min-w-0 rounded-[26px] border border-white/70 bg-white/25 p-2.5 backdrop-blur-lg sm:p-3 dark:border-white/25 dark:bg-white/10">
+      <div className="rounded-[17px] border border-white/80 bg-surface/90 px-4 py-5 shadow-sm sm:p-6 dark:border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-medium text-muted">Ventas, julio a diciembre</p>
+          <span className="text-xs text-muted">Datos de ejemplo</span>
         </div>
-        <div className="mt-7 flex h-40 items-end gap-3">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="tabular text-[clamp(1.6rem,2.3vw,2rem)] font-semibold tracking-[-0.05em]">S/ 248,930.00</p>
+          <p className="text-xs text-muted"><span className="mr-1.5 rounded-md bg-success-soft px-1.5 py-1 font-semibold text-success">+18%</span>vs. semestre anterior</p>
+        </div>
+        <div className="relative mt-4 flex h-40 gap-3 px-1 sm:gap-5 sm:px-3">
+          <div aria-hidden className="absolute inset-x-0 top-0 bottom-6 flex flex-col justify-between">
+            {bars.slice(1).map((h) => <div key={h} className="border-t border-dashed border-muted/20" />)}
+          </div>
           {bars.map((h, i) => (
-            <div key={i} className="flex h-full flex-1 flex-col items-center gap-2">
-              <div className="flex w-full flex-1 items-end">
-                <div className="animate-grow w-full rounded-t-[5px] bg-[var(--chart-1)]" style={{ height: `${h}%`, animationDelay: `${300 + i * 90}ms` }} />
+            <div key={i} className="relative flex flex-1 flex-col items-center gap-2">
+              <div className="flex w-full max-w-11 flex-1 items-end">
+                <div className="w-full rounded-t-md bg-linear-to-b from-chart-1 to-primary shadow-[inset_0_2px_0_#ffffff33]" style={{ height: `${h}%` }} />
               </div>
               <span className="text-xs text-muted">{["Jul", "Ago", "Set", "Oct", "Nov", "Dic"][i]}</span>
             </div>
           ))}
         </div>
-        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5 text-sm">
+        <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-4 text-[13px] sm:text-sm">
           <div><p className="text-muted">IGV por pagar</p><p className="tabular mt-1 font-semibold">S/ 6,412.00</p></div>
           <div><p className="text-muted">Renta (1%)</p><p className="tabular mt-1 font-semibold">S/ 512.40</p></div>
           <div><p className="text-muted">Utilidad</p><p className="tabular mt-1 font-semibold text-num-positive">S/ 21,880.00</p></div>
         </div>
-        <p className="mt-4 text-right text-[11px] text-muted">Datos de ejemplo</p>
       </div>
-      <div className="animate-float absolute -bottom-16 -left-10 hidden w-60 rounded-xl border border-border bg-surface p-4 shadow-xl sm:block">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-white/25 bg-[#062f34]/85 px-4 py-3.5 text-white sm:px-5 dark:bg-[#0a2d32]/90">
         <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-lg bg-success-soft text-success"><Check className="size-5" /></span>
+          <span className="grid size-8 place-items-center rounded-full bg-[#98f5d5]/15 text-[#98f5d5]"><Check className="size-5" /></span>
           <div>
-            <p className="text-sm font-medium">Asiento generado</p>
-            <p className="text-xs text-muted">Factura F001-245</p>
+            <p className="text-sm font-semibold">Asiento generado</p>
+            <p className="mt-0.5 text-xs text-white/80">Factura F001-245</p>
           </div>
         </div>
-        <p className="tabular mt-3 flex justify-between text-sm">
-          <span className="text-num-debit">D 1,180.00</span>
-          <span className="text-num-credit">H 1,180.00</span>
+        <p className="tabular flex gap-3 text-[13px] font-medium">
+          <span className="text-[#b1e1ff]">D 1,180.00</span>
+          <span className="text-[#ffda9e]">H 1,180.00</span>
         </p>
       </div>
-      <div className="animate-float absolute -top-7 -right-4 hidden items-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-3 shadow-xl [animation-delay:-3.5s] sm:flex">
-        <span className="grid size-8 place-items-center rounded-lg bg-success text-white"><FileSpreadsheet className="size-4" /></span>
-        <span className="text-sm font-medium">Libro Diario.xlsx</span>
+      <div className="glass absolute -top-7 right-5 hidden items-center gap-2 rounded-xl border border-white/65 px-4 py-3 text-[13px] font-semibold sm:flex dark:border-white/25">
+        <FileSpreadsheet className="size-[18px] text-primary" /> Libro Diario.xlsx
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { Building2, FolderKanban, Workflow } from "lucide-react";
 import { companyPage } from "@/core/tenancy/page";
 import { Badge, Card, CardBody, CardHeader, PageHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,9 +20,9 @@ export default async function SettingsPage(props: { params: Promise<{ companyId:
   return (
     <>
       <PageHeader title="Configuración" description="Datos de la empresa, reglas de asientos automáticos y centros de costo." />
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="space-y-5">
         <Card>
-          <CardHeader title="Datos de la empresa" description={`RUC ${company.ruc}`} />
+          <CardHeader icon={<Building2 />} title="Datos de la empresa" description={`RUC ${company.ruc}`} />
           <CardBody>
             <CompanySettingsForm
               companyId={company.id}
@@ -32,26 +33,28 @@ export default async function SettingsPage(props: { params: Promise<{ companyId:
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="Reglas de asientos automáticos" description="Qué cuentas usa cada comprobante al registrarse." />
+          <CardHeader icon={<Workflow />} title="Reglas de asientos automáticos" description="Qué cuentas usa cada comprobante al registrarse." />
           <CardBody className="space-y-6">
             {sale && <div><p className="mb-3 text-sm font-semibold">Ventas</p><RuleForm companyId={company.id} rule={sale} /></div>}
             {purchase && <div className="border-t border-border pt-5"><p className="mb-3 text-sm font-semibold">Compras</p><RuleForm companyId={company.id} rule={purchase} /></div>}
           </CardBody>
         </Card>
-        <Card className="xl:col-span-2">
-          <CardHeader title="Centros de costo, proyectos y unidades de negocio" description="Asígnalos a las líneas de los asientos para analizar resultados por cada uno." />
+        <Card>
+          <CardHeader icon={<FolderKanban />} title="Centros de costo, proyectos y unidades de negocio" description="Asígnalos a las líneas de los asientos para analizar resultados por cada uno." />
           <CardBody>
-            <form action={createCostCenterAction.bind(null, company.id)} className="mb-5 grid gap-3 sm:grid-cols-[120px_1fr_200px_auto]">
-              <Input name="code" placeholder="Código" required />
-              <Input name="name" placeholder="Nombre" required />
-              <Select name="kind" defaultValue="cost_center">{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>
+            <form action={createCostCenterAction.bind(null, company.id)} className="mb-5 grid gap-3 sm:grid-cols-[7rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1fr)_12.5rem_auto]">
+              <Input aria-label="Código" name="code" placeholder="Código" required />
+              <Input aria-label="Nombre" name="name" placeholder="Nombre" required />
+              <Select aria-label="Tipo" name="kind" defaultValue="cost_center">{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select>
               <Button variant="secondary">Agregar</Button>
             </form>
             {costCenters.length === 0 ? <p className="text-sm text-muted">Aún no hay centros de costo.</p> : (
-              <div className="flex flex-wrap gap-2">
+              <div className="divide-y divide-border border-t border-border">
                 {costCenters.map((c) => (
-                  <span key={c.id} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm">
-                    <span className="tabular font-medium">{c.code}</span> {c.name} <Badge>{KIND[c.kind as keyof typeof KIND] ?? c.kind}</Badge>
+                  <span key={c.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
+                    <span className="tabular rounded-md bg-primary/8 px-2 py-1 font-medium text-primary">{c.code}</span>
+                    <span className="min-w-0 wrap-anywhere">{c.name}</span>
+                    <Badge className="sm:ml-auto">{KIND[c.kind as keyof typeof KIND] ?? c.kind}</Badge>
                   </span>
                 ))}
               </div>

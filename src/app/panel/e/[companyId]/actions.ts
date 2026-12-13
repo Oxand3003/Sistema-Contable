@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { z } from "zod";
+import { documentSchema, entrySchema } from "@/modules/accounting/forms";
 import { requireContext } from "@/core/auth/guards";
 import { requireCompany } from "@/core/tenancy/companies";
 import { runAction } from "@/core/lib/action";
@@ -19,25 +19,6 @@ async function load(companyId: string) {
   const company = await requireCompany(ctx, companyId);
   return { ctx, company, base: `/panel/e/${company.id}` };
 }
-
-const money = z.string().trim().regex(/^-?\d{1,13}(\.\d{1,2})?$/, "Importe no válido.");
-
-const documentSchema = z.object({
-  kind: z.enum(["sale", "purchase"]),
-  docType: z.string().regex(/^\d{2}$/),
-  series: z.string().trim().min(1, "Serie requerida.").max(4, "Máximo 4 caracteres."),
-  number: z.string().trim().regex(/^\d{1,8}$/, "Número de 1 a 8 dígitos."),
-  issueDate: z.iso.date("Fecha no válida."),
-  counterpartyDocType: z.enum(["6", "1", "4", "7", "0"]),
-  counterpartyDoc: z.string().trim().min(1, "Requerido.").max(15),
-  counterpartyName: z.string().trim().min(2, "Requerido."),
-  currency: z.enum(["PEN", "USD"]),
-  exchangeRate: z.string().optional(),
-  taxableBase: money,
-  nonTaxed: money.optional().or(z.literal("")),
-  ledgerAccountCode: z.string().optional(),
-  costCenterId: z.string().optional(),
-});
 
 export async function registerDocumentAction(companyId: string, _: ActionState, formData: FormData): Promise<ActionState> {
   const { ctx, company, base } = await load(companyId);
@@ -65,12 +46,6 @@ export async function deleteDocumentAction(companyId: string, documentId: string
   revalidatePath(base, "layout");
 }
 
-const entrySchema = z.object({
-  date: z.iso.date("Fecha no válida."),
-  description: z.string().trim().min(3, "Describe la operación."),
-  lines: z.array(z.object({ accountCode: z.string(), debit: z.string(), credit: z.string(), costCenterId: z.string().optional() })),
-});
-
 export async function createEntryAction(companyId: string, _: ActionState, formData: FormData): Promise<ActionState> {
   const { ctx, company, base } = await load(companyId);
   const codes = formData.getAll("accountCode").map(String);
@@ -80,7 +55,7 @@ export async function createEntryAction(companyId: string, _: ActionState, formD
   const parsed = entrySchema.safeParse({
     date: formData.get("date"),
     description: formData.get("description"),
-    lines: codes.map((accountCode, i) => ({ accountCode: accountCode.split(" ")[0].trim(), debit: debits[i], credit: credits[i], costCenterId: ccs[i] })),
+    lines: codes.map((accountCode, i) => ({ accountCode: accountCode.trim(), debit: debits[i], credit: credits[i], costCenterId: ccs[i] })),
   });
   if (!parsed.success) return keep(formData, { fieldErrors: zodFieldErrors(parsed.error.issues) });
   let period = "";

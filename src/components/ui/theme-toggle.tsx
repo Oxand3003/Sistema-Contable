@@ -9,7 +9,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className={cn("grid size-10 place-items-center rounded-xl text-muted transition hover:bg-surface-2 hover:text-foreground cursor-pointer", className)}
+      className={cn("grid size-10 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-foreground cursor-pointer", className)}
       aria-label="Cambiar entre modo claro y oscuro"
       title="Modo claro / oscuro"
     >

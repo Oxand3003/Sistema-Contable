@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Plus } from "lucide-react";
+import { Building2, ChevronRight, FolderOpen, Plus, Wallet } from "lucide-react";
 import { requireContext, canManageCompanies } from "@/core/auth/guards";
 import { listCompanies } from "@/core/tenancy/companies";
 import { Badge, Card, CardHeader, EmptyState, PageHeader, Stat } from "@/components/ui/card";
@@ -35,10 +35,10 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
         actions={canAdd && <ButtonLink href="/panel/empresas/nueva"><Plus className="size-4" /> Nueva empresa</ButtonLink>}
       />
 
-      <div className="mb-8 grid gap-5 md:grid-cols-3">
-        <Stat label="Empresas" value={`${all.length}${plan.maxCompanies ? ` / ${plan.maxCompanies}` : ""}`} hint={plan.maxCompanies ? `Tu plan ${plan.name} admite ${plan.maxCompanies}` : "Empresas ilimitadas"} />
-        <Stat label="Ingreso mensual del estudio" value={formatMoney(totalFees)} hint="Suma de los honorarios mensuales" />
-        <Stat label="Carteras" value={portfolios.length} hint="Grupos de clientes, por ejemplo por responsable" />
+      <div className="glass firm-summary mb-6 grid divide-y divide-border rounded-2xl border border-border md:grid-cols-3 md:divide-x md:divide-y-0">
+        <Stat icon={<Building2 />} label="Empresas" value={`${all.length}${plan.maxCompanies ? ` / ${plan.maxCompanies}` : ""}`} hint={plan.maxCompanies ? `Tu plan ${plan.name} admite ${plan.maxCompanies}` : "Empresas ilimitadas"} />
+        <Stat icon={<Wallet />} tone="success" label="Ingreso mensual del estudio" value={formatMoney(totalFees)} hint="Suma de los honorarios mensuales" />
+        <Stat icon={<FolderOpen />} tone="accent" label="Carteras" value={portfolios.length} hint="Grupos de clientes, por ejemplo por responsable" />
       </div>
 
       {all.length === 0 ? (
@@ -56,31 +56,32 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
             title="Clientes"
             description={firmPanel ? "Filtra por cartera para ver solo un grupo." : undefined}
             action={firmPanel && canAdd && (
-              <form action={createPortfolioAction} className="flex gap-2">
-                <Input name="name" placeholder="Nueva cartera" className="h-10 w-44 text-sm" required />
-                <Button size="sm" variant="secondary">Crear</Button>
+              <form action={createPortfolioAction} className="flex max-w-full items-center gap-2">
+                <Input name="name" aria-label="Nueva cartera" placeholder="Nueva cartera" className="h-9 w-44 text-sm" required />
+                <Button size="sm" variant="secondary"><Plus className="size-4"/> Crear</Button>
               </form>
             )}
           />
           {firmPanel && portfolios.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-b border-border px-6 py-4">
+            <div className="flex flex-wrap gap-x-5 border-b border-border px-4 sm:px-5">
               <FilterChip href="/panel" active={!cartera}>Todas</FilterChip>
               {portfolios.map((p) => <FilterChip key={p.id} href={`/panel?cartera=${p.id}`} active={cartera === p.id}>{p.name}</FilterChip>)}
             </div>
           )}
-          <Table>
+          <Table className="clients-table">
             <THead>
-              <tr><TH className="w-16">Dígito</TH><TH>Razón social</TH><TH>RUC</TH><TH>Régimen</TH><TH>Cartera</TH><TH numeric>Honorario</TH></tr>
+              <tr><TH className="w-16">Dígito</TH><TH>Razón social</TH><TH>RUC</TH><TH>Régimen</TH><TH>Cartera</TH><TH numeric>Honorario</TH><TH className="w-9 px-0" aria-label="Ver empresa" /></tr>
             </THead>
             <TBody>
               {companies.map((c) => (
-                <TR key={c.id}>
-                  <TD><span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-base font-semibold text-primary-soft-foreground">{rucLastDigit(c.ruc)}</span></TD>
-                  <TD className="min-w-56"><Link href={`/panel/e/${c.id}`} className="text-[15px] font-semibold hover:text-primary">{c.businessName}</Link></TD>
-                  <TD className="tabular text-muted">{c.ruc}</TD>
+                <TR key={c.id} className="group relative">
+                  <TD><span className="tabular mx-auto grid size-8 place-items-center rounded-lg border border-border bg-surface font-semibold text-foreground shadow-xs">{rucLastDigit(c.ruc)}</span></TD>
+                  <TD className="min-w-56"><Link href={`/panel/e/${c.id}`} className="font-semibold text-primary after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4">{c.businessName}</Link></TD>
+                  <TD className="tabular relative text-muted"><span className="md:sr-only">RUC </span>{c.ruc}</TD>
                   <TD><Badge tone={c.taxRegime === "RG" ? "info" : c.taxRegime === "RMT" ? "primary" : "accent"}>{REGIMES[c.taxRegime].short}</Badge></TD>
-                  <TD className="text-muted">{portfolios.find((p) => p.id === c.portfolioId)?.name ?? "—"}</TD>
-                  <TD numeric><Amount value={c.monthlyFeeCents} kind="signed" symbol /></TD>
+                  <TD className="text-muted"><FolderOpen aria-hidden className="mr-1.5 inline size-4" />{portfolios.find((p) => p.id === c.portfolioId)?.name ?? "—"}</TD>
+                  <TD numeric className="relative"><Amount value={c.monthlyFeeCents} kind="signed" symbol className="font-semibold" /></TD>
+                  <TD className="px-0"><ChevronRight aria-hidden className="size-4 text-muted group-hover:text-primary" /></TD>
                 </TR>
               ))}
             </TBody>
@@ -93,7 +94,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
 
 function FilterChip({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link href={href} className={cn("rounded-full border px-4 py-1.5 text-sm font-medium transition", active ? "border-primary bg-primary-soft text-primary-soft-foreground" : "border-border text-muted hover:text-foreground")}>
+    <Link href={href} aria-current={active ? "page" : undefined} className={cn("border-b-2 px-1 py-3 text-sm font-medium transition-colors", active ? "border-primary font-semibold text-primary" : "border-transparent text-muted hover:border-muted hover:text-foreground")}>
       {children}
     </Link>
   );

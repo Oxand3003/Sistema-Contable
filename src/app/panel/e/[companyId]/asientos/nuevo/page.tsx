@@ -9,7 +9,7 @@ export default async function NewEntryPage(props: { params: Promise<{ companyId:
   return (
     <>
       <PageHeader title="Asiento manual" description="Para operaciones que no vienen de un comprobante: aportes, préstamos, depreciación, ajustes…" />
-      <Card className="p-6">
+      <Card className="p-4 sm:p-6">
         <EntryForm
           companyId={company.id}
           accounts={accounts.filter((a) => a.postable).map((a) => ({ code: a.code, name: a.name }))}
