@@ -1,3 +1,4 @@
+import { UserPlus, UsersRound } from "lucide-react";
 import { requireContext, assertRole } from "@/core/auth/guards";
 import { listCompanies } from "@/core/tenancy/companies";
 import { Badge, Card, CardBody, CardHeader, PageHeader } from "@/components/ui/card";
@@ -21,14 +22,17 @@ export default async function TeamPage() {
   return (
     <>
       <PageHeader title="Equipo" description={`${members.length} de ${plan.maxUsers} usuario${plan.maxUsers > 1 ? "s" : ""} en tu plan ${plan.name}.`} />
-      <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
+      <div className="space-y-5">
         <Card>
-          <CardHeader title="Miembros" description="Asigna a cada asistente las empresas que puede ver." />
+          <CardHeader icon={<UsersRound />} title="Miembros" description="Asigna a cada asistente las empresas que puede ver." />
           <div className="divide-y divide-border">
             {members.map((m) => (
               <div key={m.membershipId} className="px-5 py-4">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span aria-hidden className="grid size-11 place-items-center rounded-full border border-primary/15 bg-primary/8 text-sm font-semibold text-primary">
+                    {m.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase()}
+                  </span>
+                  <div className="mr-auto min-w-0 flex-1 basis-40 wrap-anywhere">
                     <p className="font-medium">{m.name}</p>
                     <p className="text-sm text-muted">{m.email}</p>
                   </div>
@@ -56,7 +60,7 @@ export default async function TeamPage() {
           </div>
         </Card>
         <Card>
-          <CardHeader title="Agregar persona" />
+          <CardHeader icon={<UserPlus />} title="Agregar persona" />
           <CardBody><AddMemberForm disabledReason={check.ok ? undefined : check.reason} /></CardBody>
         </Card>
       </div>

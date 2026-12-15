@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { BookCheck, Plus } from "lucide-react";
+import { ArrowRight, BookCheck, ChartNoAxesCombined, ChevronRight, Info, Landmark, NotebookPen, Plus, Receipt, ShoppingCart } from "lucide-react";
 import { companyPage } from "@/core/tenancy/page";
 import { Badge, Card, CardBody, CardHeader, EmptyState, PageHeader, Stat } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
+import { ShortDate } from "@/components/ui/short-date";
 import { BarChart } from "@/components/ui/bar-chart";
 import { PeriodPicker } from "@/components/layout/period-picker";
 import { formatMoney, toCents } from "@/core/lib/money";
@@ -45,54 +46,82 @@ export default async function CompanyDashboard(props: { params: Promise<{ compan
         </>}
       />
 
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label={`Ventas · ${periodLabel(period)}`} value={formatMoney(current.sales)}
+      <div className="glass company-summary grid grid-cols-2 rounded-2xl border border-border xl:grid-cols-4">
+        <Stat icon={<Receipt />} label="Ventas" value={formatMoney(current.sales)}
           hint={change === null ? "Sin ventas el mes anterior" : `${change >= 0 ? "+" : ""}${change.toFixed(1)}% vs. mes anterior`} />
-        <Stat label="Compras" value={formatMoney(current.purchases)} hint="Base imponible + no gravado" />
-        <Stat label="Impuestos por pagar" value={formatMoney(liq.result.totalPayable)} 
-          hint={`IGV ${formatMoney(liq.result.igv.payable)} · Renta ${formatMoney(liq.result.ir.payable)}`} />
-        <Stat label="Resultado del mes" value={<span className={profit < 0 ? "text-danger" : ""}>{formatMoney(profit)}</span>} hint="Según asientos registrados" />
+        <Stat icon={<ShoppingCart />} tone="accent" label="Compras" value={formatMoney(current.purchases)} hint="Base imponible + no gravado" />
+        <Stat icon={<Landmark />} tone="info" label="Impuestos por pagar" value={formatMoney(liq.result.totalPayable)}
+          hint={<><span className="inline-block">IGV {formatMoney(liq.result.igv.payable)}</span> · <span className="inline-block">Renta {formatMoney(liq.result.ir.payable)}</span></>} />
+        <Stat icon={<ChartNoAxesCombined />} tone="success" label="Resultado del mes" value={<span className={profit < 0 ? "text-danger" : "text-primary"}>{formatMoney(profit)}</span>} hint="Según asientos registrados" />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_340px]">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
-          <CardHeader title="Ventas y compras" description="Últimos 6 meses, en soles" />
+          <CardHeader title="Ventas y compras" description={`Últimos 6 meses en soles · ${periodLabel(period)}`} />
           <CardBody>
             <BarChart
+              height={214}
               data={series.map((s) => ({ label: `${MONTH_SHORT[Number(s.period.slice(4)) - 1]} ${s.period.slice(2, 4)}`, values: { sales: s.sales, purchases: s.purchases } }))}
               series={[{ key: "sales", label: "Ventas", color: "var(--chart-1)" }, { key: "purchases", label: "Compras", color: "var(--chart-2)" }]}
             />
           </CardBody>
         </Card>
         <Card>
-          <CardHeader title="Libros obligatorios" description={`Según ${REGIMES[company.taxRegime].short}`} />
-          <CardBody className="space-y-3">
+          <CardHeader title="Libros obligatorios" action={<Badge tone="primary">{REGIMES[company.taxRegime].short}</Badge>} />
+          <CardBody className="space-y-3.5">
             {booksForRegime(company.taxRegime, company.taxRegime === "RER" ? 0 : 301).map((b) => (
-              <div key={b} className="flex items-center gap-2.5 text-[15px]"><BookCheck className="size-4 text-primary" /> {BOOK_LABEL[b]}</div>
+              <div key={b} className="flex items-center gap-2.5 text-sm"><BookCheck className="size-4 text-primary" /> {BOOK_LABEL[b]}</div>
             ))}
-            {company.taxRegime !== "RER" && <p className="pt-1 text-xs text-muted">Hasta 300 UIT de ingresos anuales basta con Ventas, Compras y Diario Simplificado.</p>}
+            {company.taxRegime !== "RER" && <p className="flex gap-2 border-t border-border pt-3 text-[13px] leading-relaxed text-muted"><Info className="mt-0.5 size-4 shrink-0"/>Hasta 300 UIT de ingresos anuales basta con Ventas, Compras y Diario Simplificado.</p>}
           </CardBody>
         </Card>
       </div>
 
-      <Card className="mt-6">
-        <CardHeader title="Últimos asientos" action={company.taxRegime !== "RER" && <Link href={`${base}/asientos`} className="text-sm font-medium text-primary hover:underline">Ver Libro Diario</Link>} />
+      <Card className="mt-5 overflow-hidden">
+        <CardHeader title="Últimos asientos" action={company.taxRegime !== "RER" && <Link href={`${base}/asientos`} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">Ver Libro Diario <ArrowRight className="size-4" /></Link>} />
         {recent.length === 0 ? (
           <EmptyState title="Aún no hay movimientos" description="Cuando registres una venta o una compra, su asiento aparecerá aquí." />
         ) : (
-          <div className="divide-y divide-border">
-            {recent.map((e) => (
-              <div key={e.id} className="flex items-center justify-between gap-4 px-6 py-3.5">
-                <div className="min-w-0">
-                  <p className="line-clamp-1 text-[15px] font-medium" title={e.description}>{e.description}</p>
-                  <p className="mt-0.5 text-[13px] text-muted">{e.date} · Asiento {e.period}-{String(e.number).padStart(4, "0")}</p>
-                </div>
-                <span className={`tabular shrink-0 font-semibold ${e.source === "sale" ? "text-num-positive" : e.source === "purchase" ? "text-num-credit" : "text-num-debit"}`}>{formatMoney(toCents(e.total))}</span>
-              </div>
-            ))}
-          </div>
+          <>
+            {recent.slice(0, 3).map((entry) => <RecentEntry key={entry.id} entry={entry} />)}
+            {recent.length > 3 && (
+              <details>
+                <summary className="flex items-center justify-center gap-1.5 py-3 text-sm font-medium text-primary hover:bg-primary/5">
+                  <ChevronRight className="disclosure-arrow size-4" /> Asientos anteriores ({recent.length - 3})
+                </summary>
+                {recent.slice(3).map((entry) => <RecentEntry key={entry.id} entry={entry} />)}
+              </details>
+            )}
+          </>
         )}
       </Card>
     </>
+  );
+}
+
+function RecentEntry({ entry }: { entry: Awaited<ReturnType<typeof recentEntries>>[number] }) {
+  const sale = entry.source === "sale";
+  const purchase = entry.source === "purchase";
+  const Icon = sale ? Receipt : purchase ? ShoppingCart : NotebookPen;
+  const color = sale ? "text-num-positive" : purchase ? "text-num-credit" : "text-num-debit";
+  // En los asientos automáticos la glosa incluye tipo, comprobante y razón social.
+  const parts = entry.description.split(" · ");
+  const concept = (sale || purchase) && parts.length >= 3 ? parts.slice(2).join(" · ") : entry.description;
+  return (
+    <details className="border-b border-border/65 last:border-b-0">
+      <summary className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-x-2.5 gap-y-0.5 px-4 py-3 hover:bg-primary/5 sm:grid-cols-[auto_7rem_1fr_auto_auto] sm:gap-x-4 sm:px-5">
+        <span className={`row-span-2 grid size-8 place-items-center rounded-full bg-current/8 sm:row-span-1 ${color}`}>
+          <Icon className="size-4" aria-label={sale ? "Venta" : purchase ? "Compra" : "Asiento"} />
+        </span>
+        <ShortDate value={entry.date} className="col-start-2 row-start-2 text-xs text-muted sm:row-start-1 sm:text-sm" />
+        <span className="col-start-2 row-start-1 truncate text-sm font-medium sm:col-start-3">{concept}</span>
+        <span className={`tabular row-span-2 text-sm font-semibold sm:row-span-1 sm:text-[15px] ${color}`}>{formatMoney(toCents(entry.total))}</span>
+        <ChevronRight className="disclosure-arrow row-span-2 size-4 text-muted sm:row-span-1" />
+      </summary>
+      <div className="bg-surface-2/60 px-4 py-3 text-sm sm:pl-17">
+        <p className="wrap-anywhere">{entry.description}</p>
+        <p className="tabular mt-1 text-xs text-muted">Asiento {entry.period}-{String(entry.number).padStart(4, "0")}</p>
+      </div>
+    </details>
   );
 }

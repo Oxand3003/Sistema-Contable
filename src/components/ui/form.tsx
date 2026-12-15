@@ -2,18 +2,18 @@ import { cn } from "@/core/lib/cn";
 import type { ComponentProps, ReactNode } from "react";
 
 const control =
-  "w-full rounded-xl border border-border bg-surface px-3.5 text-[15px] text-foreground placeholder:text-muted/70 outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/15 disabled:opacity-60";
+  "min-w-0 w-full rounded-[9px] border border-[var(--control-border)] bg-surface px-3 text-base sm:text-[15px] text-foreground placeholder:text-muted/85 outline-none transition-colors hover:border-muted focus:border-primary focus:ring-3 focus:ring-primary/15 disabled:opacity-60";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-11", className)} {...props} />;
 }
 
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select className={cn(control, "h-11 pr-9", className)} {...props} />;
+  return <select className={cn(control, "h-11 cursor-pointer truncate pr-7", className)} {...props} />;
 }
 
 export function Label({ className, ...props }: ComponentProps<"label">) {
-  return <label className={cn("text-sm font-medium text-foreground/90", className)} {...props} />;
+  return <label className={cn("text-sm font-medium text-foreground", className)} {...props} />;
 }
 
 export function Field({
@@ -33,7 +33,7 @@ export function Field({
 }) {
   const err = Array.isArray(error) ? error[0] : error;
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {err ? <p className="text-xs text-danger">{err}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null}
@@ -47,5 +47,5 @@ export function Alert({ tone = "danger", children }: { tone?: "danger" | "succes
     success: "bg-success-soft text-success",
     info: "bg-info-soft text-info-soft-foreground",
   };
-  return <div className={cn("rounded-xl px-4 py-3 text-sm leading-relaxed", tones[tone])} role="status">{children}</div>;
+  return <div className={cn("rounded-xl border border-current/20 px-4 py-3 text-sm leading-relaxed", tones[tone])} role="status">{children}</div>;
 }

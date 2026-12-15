@@ -10,7 +10,7 @@ const ICONS: Record<PlanCode, LucideIcon> = { esencial: Building2, estudio: Brie
 /** Tarjetas de planes con botón de cotización en cada uno (RF39). */
 export function Pricing() {
   return (
-    <div className="grid items-stretch gap-6 md:grid-cols-3">
+    <div className="grid items-stretch gap-5 lg:grid-cols-3">
       {PLAN_LIST.map((plan) => {
         const Icon = ICONS[plan.code];
         const dark = plan.featured;
@@ -18,12 +18,12 @@ export function Pricing() {
           <div
             key={plan.code}
             className={cn(
-              "relative flex flex-col rounded-2xl border p-8 transition-transform duration-300 hover:-translate-y-1",
-              dark ? "navy-band border-transparent shadow-2xl md:-my-4 md:py-12" : "border-border bg-surface shadow-card",
+              "relative flex flex-col rounded-2xl border p-6 sm:p-8",
+              dark ? "navy-band border-transparent shadow-card lg:-my-4 lg:py-12" : "border-border bg-surface shadow-card",
             )}
           >
             {dark && (
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[oklch(0.82_0.09_80)] px-4 py-1 text-xs font-semibold whitespace-nowrap text-[oklch(0.25_0.05_70)]">
+              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#ffda9e] px-4 py-1 text-xs font-semibold whitespace-nowrap text-[#56330a]">
                 Recomendado para estudios
               </span>
             )}
@@ -53,7 +53,7 @@ export function Pricing() {
                 href={`/registro?plan=${plan.code}`}
                 variant={dark ? "primary" : "secondary"}
                 size="lg"
-                className={dark ? "bg-white text-[oklch(0.25_0.06_260)] hover:bg-white/90" : undefined}
+                className={dark ? "bg-white text-[var(--ink)] hover:bg-white/90" : undefined}
               >
                 Probar gratis
               </ButtonLink>

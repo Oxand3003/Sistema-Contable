@@ -15,7 +15,7 @@ export function Amount({
   className?: string;
   zero?: string;
 }) {
-  if (value === 0) return <span className={cn("tabular text-muted/60", className)}>{zero}</span>;
+  if (value === 0) return <span className={cn("tabular whitespace-nowrap text-muted", className)}>{zero}</span>;
   const color = {
     neutral: "",
     debit: "text-num-debit",
@@ -26,7 +26,7 @@ export function Amount({
   }[kind];
   const negative = value < 0;
   return (
-    <span className={cn("tabular font-medium", kind === "neutral" && negative && "text-num-negative", color, className)}>
+    <span className={cn("tabular whitespace-nowrap font-medium", kind === "neutral" && negative && "text-num-negative", color, className)}>
       {formatMoney(value, { symbol })}
     </span>
   );

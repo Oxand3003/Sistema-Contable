@@ -1,4 +1,4 @@
-import { Card, PageHeader } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/card";
 import { DocumentForm } from "@/components/accounting/document-form";
 import type { Company } from "@/core/tenancy/companies";
 import { getPostingRules, listCostCenters, listLedgerAccounts } from "@/modules/accounting/service";
@@ -17,16 +17,14 @@ export async function NewDocumentPage({ company, kind }: { company: Company; kin
         title={kind === "sale" ? "Registrar venta" : "Registrar compra"}
         description="Ingresa la base imponible. El IGV, el total y el asiento se calculan al guardar."
       />
-      <Card className="p-6">
-        <DocumentForm
-          companyId={company.id}
-          kind={kind}
-          accounts={options}
-          defaultAccount={rule?.baseAccountCode ?? ""}
-          costCenters={costCenters}
-          today={new Date().toISOString().slice(0, 10)}
-        />
-      </Card>
+      <DocumentForm
+        companyId={company.id}
+        kind={kind}
+        accounts={options}
+        defaultAccount={rule?.baseAccountCode ?? ""}
+        costCenters={costCenters}
+        today={new Date().toISOString().slice(0, 10)}
+      />
     </>
   );
 }

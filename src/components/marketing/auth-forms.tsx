@@ -19,7 +19,7 @@ export function SignInForm() {
         <Input id="password" name="password" type="password" autoComplete="current-password" required />
       </Field>
       {state?.error && <Alert>{state.error}</Alert>}
-      <SubmitButton className="w-full" pendingText="Ingresando…">Ingresar</SubmitButton>
+      <SubmitButton className="mt-1 h-11 w-full" pendingText="Ingresando…">Ingresar</SubmitButton>
       <p className="text-center text-sm text-muted">
         ¿No tienes cuenta? <Link href="/registro" className="font-medium text-primary hover:underline">Crea una</Link>
       </p>
@@ -38,7 +38,7 @@ export function SignUpForm({ plan = "estudio" }: { plan?: string }) {
           {PLAN_LIST.map((p) => (
             <label key={p.code} className="cursor-pointer">
               <input type="radio" name="planCode" value={p.code} defaultChecked={p.code === plan} className="peer sr-only" />
-              <span className={cn("flex flex-col rounded-lg border border-border bg-surface px-3 py-2 text-center transition peer-checked:border-primary peer-checked:bg-primary-soft peer-focus-visible:ring-2 peer-focus-visible:ring-ring")}>
+              <span className={cn("flex flex-col rounded-lg border border-border bg-surface px-1.5 py-3 text-center transition peer-checked:border-primary peer-checked:bg-primary-soft peer-checked:text-primary-soft-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring")}>
                 <span className="text-sm font-medium">{p.name}</span>
                 <span className="tabular text-xs text-muted">{formatMoney(p.priceCents).replace(".00", "")}</span>
               </span>
@@ -59,7 +59,7 @@ export function SignUpForm({ plan = "estudio" }: { plan?: string }) {
         <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} />
       </Field>
       {state?.error && <Alert>{state.error}</Alert>}
-      <SubmitButton className="w-full" pendingText="Creando tu cuenta…">Crear cuenta</SubmitButton>
+      <SubmitButton className="mt-1 h-11 w-full" pendingText="Creando tu cuenta…">Crear cuenta</SubmitButton>
       <p className="text-center text-sm text-muted">
         ¿Ya tienes cuenta? <Link href="/ingresar" className="font-medium text-primary hover:underline">Ingresa</Link>
       </p>
